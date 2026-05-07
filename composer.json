@@ -1,0 +1,17 @@
+{
+	"name": "woo-car-rental-ecosystem/plugin",
+	"description": "WooCommerce Car Rental & Features Ecosystem",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=7.4",
+		"dompdf/dompdf": "^2.0"
+	},
+	"config": {
+		"optimize-autoloader": true,
+		"sort-packages": true,
+		"platform": {
+			"php": "7.4"
+		}
+	}
+}

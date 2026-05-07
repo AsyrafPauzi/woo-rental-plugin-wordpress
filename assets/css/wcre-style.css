@@ -1,0 +1,854 @@
+:root {
+    --wcre-primary: #1e3a5f;
+    --wcre-primary-light: #2563eb;
+    --wcre-primary-hover: #1d4ed8;
+    --wcre-accent: #c9a227;
+    --wcre-accent-hover: #a16207;
+    --wcre-success: #0d9488;
+    --wcre-warning: #dc2626;
+    --wcre-bg-light: #f1f5f9;
+    --wcre-surface: #ffffff;
+    --wcre-border: #e2e8f0;
+    --wcre-text: #0f172a;
+    --wcre-text-muted: #64748b;
+    --wcre-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --wcre-shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.12), 0 8px 16px -8px rgba(15, 23, 42, 0.08);
+    --wcre-radius: 16px;
+    --wcre-radius-sm: 10px;
+    --wcre-spacing: 24px;
+    --wcre-font: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Booking — premium card */
+.wcre-booking-form--premium {
+    background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid var(--wcre-border) !important;
+    border-radius: var(--wcre-radius);
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    box-shadow: var(--wcre-shadow-lg);
+    font-family: var(--wcre-font);
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px!important;
+}
+
+.wcre-booking-form--premium::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--wcre-primary), var(--wcre-primary-light));
+}
+
+.wcre-booking-form__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--wcre-border);
+}
+
+.wcre-booking-form__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(37, 99, 235, 0.12), rgba(30, 58, 95, 0.08));
+    color: var(--wcre-primary-light);
+}
+
+.wcre-booking-form__titles {
+    flex: 1;
+    min-width: 0;
+}
+
+.wcre-booking-form__title {
+    margin: 0 0 0.35rem 0;
+    font-size: clamp(1.15rem, 3vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--wcre-primary);
+    line-height: 1.2;
+}
+
+.wcre-booking-form__subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--wcre-text-muted);
+    line-height: 1.45;
+}
+
+.wcre-booking-form__section {
+    margin-bottom: 1.5rem;
+}
+
+.wcre-booking-form__section:last-of-type {
+    margin-bottom: 0;
+}
+
+.wcre-booking-form__section-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--wcre-text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.wcre-booking-form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .wcre-booking-form__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.wcre-booking-form .form-row label,
+.wcre-booking-form__field label {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--wcre-text);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.wcre-booking-form__input,
+.wcre-booking-form__select,
+.wcre-booking-form input[type="text"],
+.wcre-booking-form select {
+    width: 100%;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    padding: 0.875rem 1rem;
+    font-family: var(--wcre-font);
+    font-size: 0.9375rem;
+    background: var(--wcre-surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.wcre-booking-form__input:focus,
+.wcre-booking-form__select:focus,
+.wcre-booking-form input[type="text"]:focus,
+.wcre-booking-form select:focus {
+    border-color: var(--wcre-primary-light);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+/* Dashboard Dashboards (Wallet, Points, Affiliate) */
+.wcre-dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: var(--wcre-radius);
+    box-shadow: var(--wcre-shadow);
+    border-left: 5px solid var(--wcre-primary);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wcre-dashboard-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--wcre-text-muted);
+    font-weight: 500;
+}
+
+.wcre-balance-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--wcre-text);
+}
+
+.wcre-status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.wcre-status-pending { background: #fef3c7; color: #92400e; }
+.wcre-status-completed { background: #d1fae5; color: #065f46; }
+
+/* Dashboard Tables */
+.wcre-table-container {
+    overflow-x: auto;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+}
+
+.wcre-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.wcre-table-container th {
+    background: var(--wcre-bg-light);
+    padding: 14px;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--wcre-text-muted);
+    border-bottom: 2px solid var(--wcre-border);
+}
+
+.wcre-table-container td {
+    padding: 14px;
+    border-bottom: 1px solid var(--wcre-border);
+    font-size: 0.95rem;
+}
+
+/* Premium Buttons */
+.wcre-button {
+    background: var(--wcre-primary);
+    color: white !important;
+    padding: 12px 24px;
+    border-radius: var(--wcre-radius-sm);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.wcre-button:hover {
+    background: var(--wcre-primary-hover);
+    transform: translateY(-2px);
+}
+
+.wcre-button:active {
+    transform: translateY(0);
+}
+
+/* Checkout Notice Styles */
+.wcre-checkout-notice {
+    background: linear-gradient(135deg, var(--wcre-primary), #3b82f6);
+    color: white;
+    padding: 20px;
+    border-radius: var(--wcre-radius);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--wcre-shadow-lg);
+}
+
+/* Modern Referral Code Block */
+.wcre-referral-code {
+    background: #f1f5f9;
+    padding: 15px;
+    border: 2px dashed var(--wcre-primary);
+    border-radius: var(--wcre-radius-sm);
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 700;
+    color: var(--wcre-primary);
+    position: relative;
+    cursor: pointer;
+}
+
+.wcre-referral-code::after {
+    content: "COPY";
+    position: absolute;
+    right: 15px;
+    font-size: 0.7rem;
+    font-family: var(--wcre-font);
+    background: var(--wcre-primary);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* My Account / checkout — enterprise “pro” surfaces */
+.wcre-pro {
+    font-family: var(--wcre-font);
+    color: var(--wcre-text);
+}
+
+.wcre-pro-eyebrow {
+    margin: 0 0 0.35rem 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--wcre-text-muted);
+}
+
+.wcre-pro-hero {
+    background: linear-gradient(145deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: var(--wcre-radius);
+    padding: clamp(1.25rem, 4vw, 1.75rem);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--wcre-shadow-lg);
+}
+
+.wcre-pro-hero--accent {
+    background: linear-gradient(145deg, #0f172a 0%, #c9a227 160%);
+}
+
+.wcre-pro-hero__amount {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.wcre-pro-hero__unit {
+    font-size: 0.45em;
+    font-weight: 700;
+    opacity: 0.9;
+    vertical-align: middle;
+}
+
+.wcre-pro-hero__sub {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.95rem;
+    opacity: 0.92;
+    line-height: 1.45;
+}
+
+.wcre-pro-card {
+    background: var(--wcre-surface);
+    border: 1px solid var(--wcre-border);
+    border-radius: var(--wcre-radius);
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--wcre-shadow);
+}
+
+.wcre-pro-card__title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--wcre-primary);
+}
+
+.wcre-pro-card__desc {
+    margin: 0 0 1rem 0;
+    font-size: 0.92rem;
+    color: var(--wcre-text-muted);
+    line-height: 1.5;
+}
+
+.wcre-pro-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 1.5rem 0 0.75rem 0;
+    color: var(--wcre-text);
+}
+
+.wcre-pro-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.wcre-pro-input {
+    flex: 1 1 140px;
+    min-width: 120px;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    font-family: var(--wcre-font);
+    font-size: 1rem;
+}
+
+.wcre-pro-input:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+.wcre-pro-note {
+    margin: 0.75rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--wcre-text-muted);
+}
+
+.wcre-pro-empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--wcre-text-muted);
+    border: 1px dashed var(--wcre-border);
+    border-radius: var(--wcre-radius-sm);
+    background: var(--wcre-bg-light);
+}
+
+.wcre-pro-msg {
+    margin-top: 0.75rem;
+    min-height: 1.25em;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.wcre-pro-msg--ok {
+    color: var(--wcre-success);
+}
+
+.wcre-pro-msg--err {
+    color: var(--wcre-warning);
+}
+
+.wcre-pro-table tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+.wcre-pro-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.wcre-button--ghost {
+    background: transparent !important;
+    color: var(--wcre-primary) !important;
+    border: 2px solid var(--wcre-primary);
+}
+
+.wcre-button--ghost:hover {
+    background: rgba(30, 58, 95, 0.06) !important;
+}
+
+/* Checkout WCRE panel */
+.wcre-checkout-panel {
+    margin-bottom: 1.5rem;
+}
+
+.wcre-checkout-panel__row {
+    margin-bottom: 1rem;
+}
+
+.wcre-checkout-panel__row label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--wcre-text);
+}
+
+.wcre-checkout-panel__inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.wcre-checkout-panel__inputs .wcre-pro-input {
+    flex: 1 1 160px;
+}
+
+/* Location dropdowns: readable text (avoid clipped options) */
+.wcre-booking-form__select,
+.wcre-booking-form select {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+    padding: 0.5rem 2rem 0.5rem 0.75rem !important;
+    min-height: 2.75rem;
+    max-height: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 12px;
+}
+
+/* Car rental: spacing before add to cart; hide quantity (one booking per line) */
+.single-product div.product form.cart:has(.wcre-booking-form--premium) {
+    padding-top: 1.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--wcre-border);
+}
+.single-product div.product form.cart:has(.wcre-booking-form--premium) .quantity {
+    display: none !important;
+}
+.single-product .product-type-car_rental form.cart .quantity {
+    display: none !important;
+}
+.single-product .product-type-car_rental form.cart {
+    padding-top: 1.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--wcre-border);
+}
+
+/* Flatpickr: green = selectable, red = fully booked */
+.flatpickr-calendar .flatpickr-day.wcre-fp-available:not(.flatpickr-disabled):not(.prevMonthDay):not(.nextMonthDay) {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #065f46;
+    font-weight: 600;
+}
+.flatpickr-calendar .flatpickr-day.wcre-fp-unavailable,
+.flatpickr-calendar .flatpickr-day.flatpickr-disabled {
+    background: #fee2e2 !important;
+    border-color: #fecaca !important;
+    color: #991b1b !important;
+}
+
+/* Add-ons: aligned grid (title | description | price | qty) */
+.wcre-booking-addons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+.wcre-booking-addon--inline {
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    background: var(--wcre-surface);
+    box-shadow: var(--wcre-shadow);
+}
+.wcre-booking-addon--inline .wcre-booking-addon__row {
+    display: grid;
+    grid-template-columns: minmax(4.25rem, 0.95fr) minmax(0, 1.5fr) auto minmax(5.5rem, 6.5rem);
+    align-items: center;
+    column-gap: 0.6rem;
+    row-gap: 0.25rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.wcre-booking-addon__title {
+    font-weight: 700;
+    color: var(--wcre-text);
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    min-width: 0;
+}
+.wcre-booking-addon--inline .wcre-booking-addon__desc {
+    font-size: 0.75rem;
+    color: var(--wcre-text-muted);
+    line-height: 1.3;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.wcre-booking-addon__desc--empty {
+    opacity: 0;
+    pointer-events: none;
+}
+.wcre-booking-addon__price {
+    font-weight: 600;
+    color: var(--wcre-primary);
+    font-size: 0.8125rem;
+    text-align: right;
+    white-space: nowrap;
+    justify-self: end;
+}
+.wcre-booking-addon__price small {
+    font-weight: 500;
+    color: var(--wcre-text-muted);
+    font-size: 0.8em;
+}
+.wcre-booking-addon__qty-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--wcre-text);
+    justify-self: end;
+}
+.wcre-booking-addon__qty-text {
+    color: var(--wcre-text-muted);
+}
+.wcre-booking-addon__qty-label .wcre-addon-qty {
+    width: 3rem;
+    min-width: 0;
+    padding: 0.3rem 0.35rem;
+    font-size: 0.8125rem;
+}
+@media (max-width: 600px) {
+    .wcre-booking-addon--inline .wcre-booking-addon__row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "title price"
+            "desc qty";
+    }
+    .wcre-booking-addon__title { grid-area: title; }
+    .wcre-booking-addon--inline .wcre-booking-addon__desc {
+        grid-area: desc;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .wcre-booking-addon__price { grid-area: price; }
+    .wcre-booking-addon__qty-label { grid-area: qty; }
+}
+
+.wcre-booking-insurance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.wcre-booking-insurance__opt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.wcre-booking-insurance__opt:has(input:checked) {
+    border-color: var(--wcre-primary-light);
+    background: rgba(37, 99, 235, 0.06);
+}
+.wcre-booking-insurance__opt input[type="radio"] {
+    flex: 0 0 auto;
+    margin-top: 0.2rem;
+}
+.wcre-booking-insurance__title {
+    font-weight: 700;
+    color: var(--wcre-text);
+}
+.wcre-booking-insurance__price {
+    font-weight: 600;
+    color: var(--wcre-primary);
+    margin-left: auto;
+}
+.wcre-booking-insurance__desc {
+    flex: 0 0 100%;
+    font-size: 0.8125rem;
+    color: var(--wcre-text-muted);
+    line-height: 1.45;
+    padding-left: 1.75rem;
+    box-sizing: border-box;
+}
+
+.wcre-booking-deposit {
+    padding: 1rem 1.1rem;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px dashed var(--wcre-border);
+    background: var(--wcre-bg-light);
+}
+.wcre-booking-deposit__desc {
+    font-size: 0.875rem;
+    color: var(--wcre-text-muted);
+    margin-bottom: 0.75rem;
+}
+.wcre-booking-deposit__total {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--wcre-text);
+}
+.wcre-muted {
+    color: var(--wcre-text-muted);
+    font-weight: 500;
+}
+
+.wcre-booking-summary {
+    margin-top: 1.25rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--wcre-radius-sm);
+    background: linear-gradient(145deg, rgba(30, 58, 95, 0.06), rgba(37, 99, 235, 0.04));
+    border: 1px solid var(--wcre-border);
+}
+.wcre-booking-summary__title {
+    margin: 0 0 0.75rem 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--wcre-primary);
+}
+.wcre-booking-summary__lines {
+    list-style: none;
+    margin: 0 0 1rem 0;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--wcre-text);
+}
+.wcre-booking-summary__lines li {
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+.wcre-booking-summary__lines li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+.wcre-booking-summary__total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--wcre-text);
+}
+.wcre-booking-summary__total strong {
+    font-size: 1.2rem;
+    color: var(--wcre-primary);
+}
+.wcre-booking-summary__note {
+    margin: 0.65rem 0 0 0;
+    font-size: 0.75rem;
+    color: var(--wcre-text-muted);
+    line-height: 1.4;
+}
+
+/* Wallet top-up product form */
+.wcre-wallet-topup-form .wcre-wallet-topup-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+}
+.wcre-wallet-topup-form input[type="number"] {
+    max-width: 220px;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    font-size: 1rem;
+}
+.wcre-wallet-topup-hint {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.85rem;
+    color: var(--wcre-text-muted);
+}
+
+/* Wallet / affiliate bank fields */
+.wcre-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    align-items: end;
+}
+.wcre-bank-field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--wcre-text);
+}
+.wcre-bank-field--wide {
+    grid-column: 1 / -1;
+}
+.wcre-bank-field .wcre-pro-input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Affiliate link builder */
+.wcre-aff-link-builder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: stretch;
+    margin-bottom: 0.5rem;
+}
+.wcre-aff-link-builder .wcre-pro-input {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.wcre-referral-code--generated {
+    margin-top: 0.65rem;
+    min-height: 2.5rem;
+    word-break: break-all;
+    font-size: 0.8rem;
+}
+.wcre-wrap-url {
+    word-break: break-word;
+}
+
+/* Responsive data tables (My Account) */
+@media (max-width: 600px) {
+    .wcre-table--responsive .wcre-pro-table table thead {
+        display: none;
+    }
+    .wcre-table--responsive .wcre-pro-table tr {
+        display: block;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--wcre-border);
+        border-radius: var(--wcre-radius-sm);
+        padding: 0.5rem 0.65rem;
+        background: var(--wcre-surface);
+    }
+    .wcre-table--responsive .wcre-pro-table td {
+        display: block;
+        text-align: right;
+        padding: 0.35rem 0;
+        border: none;
+        position: relative;
+        padding-left: 42%;
+        box-sizing: border-box;
+    }
+    .wcre-table--responsive .wcre-pro-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 40%;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: var(--wcre-text-muted);
+    }
+}
+
+.wcre-status-success,
+.wcre-status-badge.wcre-status-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Affiliate: visit summary + clicks table */
+.wcre-aff-click-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 0.85rem 0;
+    padding: 0.65rem 0.9rem;
+    background: var(--wcre-bg-light);
+    border-radius: var(--wcre-radius-sm);
+    border: 1px solid var(--wcre-border);
+    font-size: 0.875rem;
+    color: var(--wcre-text);
+}
+.wcre-aff-click-summary__stat strong {
+    color: var(--wcre-primary);
+    font-size: 1.05rem;
+}
+.wcre-aff-clicks-table .wcre-pro-table table {
+    table-layout: fixed;
+}
+.wcre-aff-clicks-table .wcre-wrap-url {
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+.wcre-aff-clicks-table th:nth-child(2),
+.wcre-aff-clicks-table td:nth-child(2) {
+    width: 5rem;
+    text-align: center;
+}
+.wcre-aff-clicks-table th:nth-child(3),
+.wcre-aff-clicks-table td:nth-child(3) {
+    width: 38%;
+}
